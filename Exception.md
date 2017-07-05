@@ -11,7 +11,7 @@ $error_config = new ErrorConfig();
 
 You may then set options accordingly.
 
-### Ignore list
+### Ignored Error Codes
 Some errors are unavoidable, in particular, warning type errors that are raised by the _sqlsrv_ driver in response to benign configuration changes. While the _sqlsrv_ driver does allow suppression of all warning type errors, you may instead want to avoid the shotgun approach and target specific errors.
 
 1. Create a list object.
