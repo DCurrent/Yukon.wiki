@@ -1,14 +1,12 @@
-Errors are handled by a configurable catching object. 
+Errors in Yukon are handled by a catching object. By default, any detected error will throw an exception, halt all execution and send results to the PHP log. For your own applications, you will want to turn off internal error handling and use your own ```try...catch``` blocks. Error code and default message constants are provided to assist in writing your blocks.
 
-## Configuration
-The error configuration object controls error handling.
+# Configuration
+The error configuration object controls error handling behavior. See [[Configuration|Home#configuration]] for general configuration use.
 ```php
 $error_config = new ErrorConfig();
 ```
 
-You may then set options accordingly.
-
-### Ignored Error Codes
+## Ignore Error Codes
 Some errors are unavoidable, in particular, warning type errors that are raised by the _sqlsrv_ driver in response to benign configuration changes. While the _sqlsrv_ driver does allow suppression of all warning type errors, you may instead want to avoid the shotgun approach and target specific errors.
 
 1. Create a list object.
