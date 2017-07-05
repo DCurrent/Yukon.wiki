@@ -5,7 +5,7 @@ To promote maximum flexibility and forward compatibility, Yukon uses a system of
 
 As an example, connection arguments for the primary Database class are controlled by a Connection class, while line output options are controlled by a Line Configuration class. In the case of the Connection class, a smaller subset of options is nested in a Connection Configuration class. See individual class sections for details on their individual dependencies.
 
-Should an object be established from a class that has configuration dependencies and no dependency object is provided, the dependent class will establish any missing configuration object with default options as defined by _config.php_.
+Should an object be established from a class that has configuration dependencies and no dependency object is provided, the dependent class will establish any missing configuration dependencies with default options as defined by _config.php_.
 
 ### On Construction
 Most configuration dependencies may be passed through the dependent class constructor, setting up configuration options as the dependent class object is created. In this example, the connection configuration is established, a few options are set, and the configuration is passed along to a new connection object. 
