@@ -1,11 +1,11 @@
 # Index
 
 ## Configuration
-To promote maximum flexibility and forward compatibility, Yukon uses a system of controlled injection dependency for class arguments.
+To promote maximum flexibility and forward compatibility, Yukon uses a system of controlled injection dependency for class options. What this means is that individual arguments and settings controlling a classes behavior are always encapsulated within a configuration class. If necessary, the configuration class itself may have its own configuration class, and so on. Note also that some classes may by controlled by more than one configuration class.
 
-Most classes will have one or more options controlling their behavior. Some classes may by controlled by more than one configuration class. Additionally, some cases configuration classes may be nested. For instance, connection arguments for the Database class are controlled by a Connection class, which in turn has options controlled by a Connection Configuration class. See individual class sections for details on their individual dependencies.
+As an example, connection arguments for the primary Database class are controlled by a Connection class, while line output options are controlled by a Line Configuration class. In the case of the Connection class, a smaller subset of options is nested in a Connection Configuration class. See individual class sections for details on their individual dependencies.
 
-Should an object be established from a class that has configuration dependencies and no dependency object is provided, the dependent class will establish a configuration object with default options as defined by _config.php_.
+Should an object be established from a class that has configuration dependencies and no dependency object is provided, the dependent class will establish any missing configuration object with default options as defined by _config.php_.
 
 ### On Construction
 Most configuration dependencies may be passed through the dependent class constructor, setting up configuration options as the dependent class object is created. In this example, the connection configuration is established, a few options are set, and the configuration is passed along to a new connection object. 
