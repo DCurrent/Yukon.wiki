@@ -1,7 +1,7 @@
 # Index
 
 ## Configuration
-To promote maximum flexibility and forward compatibility, Yukon uses a system of controlled injection dependency for class options. What this means is that individual arguments and settings controlling a classes behavior are always encapsulated within a configuration class. If necessary, the configuration class itself may have its own configuration class, and so on. Note also that some classes may by controlled by more than one configuration class.
+To promote maximum flexibility and forward compatibility, Yukon uses a system of controlled injection dependency for class options. What this means is that individual arguments and settings controlling class behavior are always encapsulated within one or more configuration classes. If necessary, the configuration classes themselves may have their own configuration classes, continuing on until every group of options is broken down into its own class.
 
 As an example, connection arguments for the primary Database class are controlled by a Connection class, while line output options are controlled by a Line Configuration class. In the case of the Connection class, a smaller subset of options is nested in a Connection Configuration class. See individual class sections for details on their individual dependencies.
 
