@@ -1,4 +1,8 @@
-Errors in Yukon are handled by a catching object. By default, any detected error will throw an exception, halt all execution and send results to the PHP log. For your own applications, you will want to turn off internal error handling and use your own ```try...catch``` blocks. Error code and default message constants are provided to assist in writing your blocks.
+Errors in Yukon are handled at three levels, each optional.
+
+1. Execution level. By default every action performed by Yukon is verified for errors. If errors occur, an exception will be thrown.
+1. Internal catch. By default, Yukon will capture thrown exceptions, halt execution, and send resulting error attributes to the php error log.
+1. Application level (recommended). You may wish to disable Yukon's internal exception catch and handle errors yourself at the application level.  A set of error code and message constants are provided (see error codes) to assist in building your own ```try...catch``` blocks.  
 
 # Configuration
 The error configuration object controls error handling behavior. See [[Configuration|Home#configuration]] for general configuration use.
@@ -7,9 +11,11 @@ $error_config = new ErrorConfig();
 ```
 
 ## Ignore Error Codes
-Some errors are unavoidable, in particular, warning type errors that are raised by the _sqlsrv_ driver in response to benign configuration changes. While the _sqlsrv_ driver does allow suppression of all warning type errors, you may instead want to avoid the shotgun approach and target specific errors.
+Some errors are unavoidable, in particular, warning type errors that are raised by the _sqlsrv_ driver in response to benign configuration changes. While the _sqlsrv_ driver does allow suppression of all warning type errors, you may instead want to avoid the shotgun approach and only suppress specific errors. 
 
-1. Create a list object.
+To enable targeted error suppression, Error Config accepts a doubly linked list object of error codes.
+
+1. Create a list object (See [here](http://php.net/manual/en/class.spldoublylinkedlist.php) if you are unfamiliar with the linked list data structure).
 
     ```php
     // New list for error codes.
