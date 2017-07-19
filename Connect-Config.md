@@ -7,8 +7,8 @@
 	private $error;         // Internal exception handling toggle.
 	private $host;	        // Server name or address.
 	private $name;	        // Database name.
-	private $user;	        // User name to access database.
 	private $password;	// Password for user to access database.
+        private $user;	        // User name to access database.
 
 // Methods
 	// *Magic
@@ -29,6 +29,6 @@
 	public function set_error($value);	// Set error handler.
 	public function set_host($value);	// Set host name.
 	public function set_name($value);	// Set logical database name.
-	public function set_user($value);	// Set user.
 	public function set_password($value);	// Set password.
+        public function set_user($value);	// Set user.
 ```
