@@ -15,7 +15,7 @@ The database class is where you will execute queries against the Database engine
 
 // Methods
 	// Magic
-	public function __construct(Connect $connect = NULL, DatabaseConfig $options = NULL, LineConfig $line_params = NULL)	
+	public function __construct(Connect $connect = NULL, DatabaseConfig $options = NULL, LineConfig $line_config = NULL)	
 	public function __destruct()	
 		
 	// Constructors - Populate member with argument if valid object. Otherwise populate with a new default object. 
@@ -26,17 +26,16 @@ The database class is where you will execute queries against the Database engine
 	// Accessors
         public function get_config()
 	public function get_connection()
-	public function get_error()
-	public function get_line_config()	
+	public function get_line_config()
+        public function get_param_array()
 	public function get_sql()
 	public function get_statement()
 	
 	// Mutators	
         public function set_config(DatabaseConfig $value)
-	public function set_connection(Connect $value)
-	public function set_error(Error $value)		
+	public function set_connection(Connect $value)	
 	public function set_line_config(LineConfig $value)
-	public function set_params(array $value)
+	public function set_param_array(array $value)
 	public function set_sql($value)	
 	
 	// Request
