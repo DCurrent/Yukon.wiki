@@ -58,7 +58,7 @@ The database class is where you will execute queries against the Database engine
 	public function get_row_exists()	// Verify result set contains any rows.
 ```
 
-To begin, first [[establish a connection|Connection]] to the database engine. You may then initialize a database object.
+To begin, first [[establish a connection|Connect]] to the database engine. You may then initialize a database object.
 
 ```php
 $yukon_database = new \dc\yukon\Database($yukon_connection);
