@@ -1,5 +1,5 @@
 # Overview
-Errors in Yukon are are handled by throwing exceptions that may be caught by your application. Exceptions are identified by code constants, allowing your application to identify the specific exception and act accordingly.
+Errors in Yukon are are handled by throwing exceptions that may be caught by your application. Exceptions are identified by code constants, allowing your application to pinpoint the specific exception and act accordingly.
 
 Consider the following example, illustrating the recommended pattern for error handling. We'll start by preparing a configuration object for connecting to the database host, but we will intentionally leave the host member blank.
 
@@ -38,18 +38,18 @@ catch(\dc\yukon\Exception $exception)
 	}
 }
 ```
-Without a target, any connection attempt is obviously going to fail. In this case Yukon will detect the missing host and throw the exception code ```CONNECT_OPEN_HOST```. You can then decide how to catch and handle the exception gracefully in your application. 
+Without a target, any connection attempt will fail. In this case Yukon will detect the missing host and throw the exception code ```CONNECT_OPEN_HOST```. You can then decide how to catch and handle the exception gracefully in your application. 
 
 # Configuration
 ## Exemptions
 ### Exemption Overview
-For various reasons you may want to allow exceptions to pass through or be captured before they ever reach your application. For maximum versatility, Yukon allows you to define a list of exemptions at every layer. Exemptions are defined at run time, and you may redefine them as suits your needs any time. Each level also has a default list of exemptions, defined in config.class.php.
+Depending on needs you may want to allow exceptions to pass through or capture them before they ever reach your application. For versatility, Yukon allows you to define a list of exemptions for each layer at run time. Each level also has a default list of exemptions, defined in config.class.php.
 
 1. Error. During operation, all driver requests, user actions and required arguments are verified for errors. By default, the following exemptions are defined.
     * Cursor type change.
     * Database context change.
     * Language setting change. 
-1. Exceptions. Any errors or requirement violations will result in a thrown exception code. No default exemptions are defined.
+1. Exception. Any errors or requirement violations will result in a thrown exception code. No default exemptions are defined.
 1. Catch. It is highly recommended you catch thrown exceptions within your application and handle them accordingly. By default, Yukon allows all exceptions to pass through.
 
 #### Configuring Exemptions
