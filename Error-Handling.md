@@ -38,19 +38,19 @@ catch(\dc\yukon\Exception $exception)
 	}
 }
 ```
-Without a target, any connection attempt will fail. In this case Yukon will detect the missing host and throw the exception code ```CONNECT_OPEN_HOST```. You can then decide how to catch and handle the exception gracefully in your application. 
+Without a target, any connection attempt will fail. In this case Yukon will detect the missing host argument and throw an exception code ```CONNECT_OPEN_HOST```. You can then decide how to catch and handle the exception gracefully in your application. 
 
 # Configuration
 ## Exemptions
 ### Exemption Overview
-Depending on needs you may want to allow exceptions to pass through or capture them before they ever reach your application. For versatility, Yukon allows you to define a list of exemptions for each layer at run time. Each level also has a default list of exemptions, defined in config.class.php.
+Yukon allows you to define lists of exemptions at run-time, giving you full granular control over which exceptions are passed on to your application vs. being handled by Yukon. Each level of error handling has its own exemption list, definable in config.class.php.
 
 1. Error. During operation, all driver requests, user actions and required arguments are verified for errors. By default, the following exemptions are defined.
     * Cursor type change.
     * Database context change.
     * Language setting change. 
 1. Exception. Any errors or requirement violations will result in a thrown exception code. No default exemptions are defined.
-1. Catch. It is highly recommended you catch thrown exceptions within your application and handle them accordingly. By default, Yukon allows all exceptions to pass through.
+1. Catch. It is highly recommended you catch thrown exceptions within your application and handle them accordingly. By default, Yukon allows all exemptions to pass through.
 
 #### Configuring Exemptions
 Exemptions lists are part of the Error Configuration object. All exemption lists accept a doubly linked list object of exempt codes. Access exemption lists with the following methods.
@@ -82,3 +82,7 @@ get_exempt_codes_catch();				// Current list or catching thrown exceptions.
     ```php
     $error_config->set_exempt_codes_driver($codes);
     ```
+# Constants
+The following are possible error constants that may be thrown by Yukon.
+
+...In Progress
