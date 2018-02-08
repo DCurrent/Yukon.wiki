@@ -1,5 +1,5 @@
 # Overview
-Errors in Yukon are are handled by throwing exceptions that may be caught by your application. Exceptions are identified by code constants, allowing your application to pinpoint the specific exception and act accordingly.
+Errors in Yukon are handled by throwing exceptions that may be caught by your application. Exceptions are identified by code constants, allowing your application to pinpoint the specific exception and act accordingly.
 
 Consider the following example, illustrating the recommended pattern for error handling. We'll start by preparing a configuration object for connecting to the database host, but we will intentionally leave the host member blank.
 
