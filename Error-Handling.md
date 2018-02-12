@@ -18,20 +18,20 @@ Now we will enclose our open connection attempt in a ```try...catch``` block.
 // Open connection with configuration arguments.
 try
 {
-	$yukon_connection 	= new dc\yukon\Connect($yukon_connect_config);
+	$yukon_connection 	= new \dc\yukon\Connect($yukon_connect_config);
 }
 catch(\dc\yukon\Exception $exception)
 {	
 	switch($exception->getCode())
 	{
 		// Bad or invalid host.
-		case dc\yukon\EXCEPTION_CODE::CONNECT_OPEN_HOST:
+		case \dc\yukon\EXCEPTION_CODE::CONNECT_OPEN_HOST:
 
 			die($exception->getMessage());
 			break;
 
 		// Driver returned a failure response trying to connect.
-		case dc\yukon\EXCEPTION_CODE::CONNECT_OPEN_FAIL:
+		case \dc\yukon\EXCEPTION_CODE::CONNECT_OPEN_FAIL:
 
 			die($exception->getMessage());
 			break;
