@@ -83,4 +83,4 @@ get_exempt_codes_catch();				// Current list or catching thrown exceptions.
     $error_config->set_exempt_codes_driver($codes);
     ```
 # Constants
-Error code and (optional) message constants are located in [config.php](../../blob/master/config.php). 
+Error code and (optional) message constants are located in [config.php](../blob/master/config.php). 
